@@ -1,0 +1,171 @@
+/* Layout after perpetual-calendar.css (Internet Archive / Olia Lialina, 2021) */
+* {
+  font-family: system-ui, sans-serif;
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  font-size: 150%;
+  margin: 0 auto;
+  padding: 8px;
+  display: flex;
+  overflow: hidden;
+  color: blue;
+  background: #fff;
+  height: 100%;
+  max-width: 920px;
+}
+
+button {
+  background: transparent;
+  border: none;
+  color: blue;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.pager {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  height: 100%;
+}
+
+.pager .controls {
+  display: flex;
+  justify-content: stretch;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  background: #fff;
+}
+
+.pager .controls > button {
+  flex: 1;
+  height: 3rem;
+}
+
+.pager .controls > div {
+  flex: 5;
+  text-align: center;
+  position: relative;
+  height: 100%;
+}
+
+.pager .controls > div > form {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.pager .controls > div > form > label {
+  display: block;
+  min-width: 100%;
+  max-width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  line-height: 3rem;
+  margin: 0;
+}
+
+.pager .controls > div > form > input {
+  opacity: 0;
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: 100%;
+  max-width: 100%;
+  height: 3rem;
+  padding: 0;
+  margin: 0;
+  font-size: inherit;
+  text-align: center;
+  color: blue;
+  border: none;
+  background: transparent;
+}
+
+.pager .controls > div > form > input:focus {
+  opacity: 1;
+  outline: none;
+  border: none;
+}
+
+.pager .display {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.pager .display .day {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  flex-shrink: 1;
+  position: relative;
+}
+
+.pager .display .day img {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transform: translate(-50%, -50%);
+  background: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: black;
+    color: #33f;
+  }
+
+  button {
+    border: none;
+    color: #33f;
+  }
+
+  .pager .controls {
+    background: #000;
+  }
+
+  .pager .controls > div > form > input {
+    color: #33f;
+  }
+
+  .pager .display {
+    background: #fff;
+    border-radius: 4px;
+    margin: 0 -4px;
+  }
+}
